@@ -154,8 +154,8 @@ export function useWorkoutSession(
     say(announceWorkoutComplete(childName))
     const phrase = 'you are a champion!'
     showPhrase(phrase)
-    say(phrase)
-  }, [clearTimer, exercises, finishExercise, say, childName, showPhrase])
+    count(phrase) // queued after the full "Workout complete!" line instead of cutting it off
+  }, [clearTimer, exercises, finishExercise, say, count, childName, showPhrase])
 
   const tick = useCallback(() => {
     if (pausedRef.current) return
@@ -293,11 +293,12 @@ export function useWorkoutSession(
     setPaused(false)
     setCurrentPhrase(null)
     say(announceWorkoutStart(childName))
+    // Let the ~5s pep talk finish — the first exercise call would cut it off
     setTimeout(() => {
       totalEndRef.current = Date.now() + TOTAL_WORKOUT_SECONDS * 1000
       startExercise(0)
       startTimer()
-    }, 1500)
+    }, 5000)
   }, [childName, say, startExercise, startTimer])
 
   const startFromExercise = useCallback(

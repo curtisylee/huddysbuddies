@@ -41,6 +41,22 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         runtimeCaching: [
           {
+            // Recorded coach voice clips — names change when re-recorded, so cache forever
+            urlPattern: /\/voice\/[^/]+\.(m4a|mp3|wav)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'coach-voice',
+              expiration: { maxEntries: 500 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // List of recorded lines — fresh when online, cached copy offline
+            urlPattern: /\/voice\/manifest\.json$/,
+            handler: 'NetworkFirst',
+            options: { cacheName: 'coach-voice-manifest', networkTimeoutSeconds: 3 },
+          },
+          {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
             options: {

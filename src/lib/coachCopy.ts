@@ -10,11 +10,7 @@ export function coachLine(ctx: {
     return `${childName}, you crushed it! You are a champion. I am very proud of you.`
   }
   if (exerciseName && fraction > 0) {
-    const mid = [
-      `Look at you go on those ${exerciseName}! You are a machine!`,
-      `That form is fantastic, ${childName}. Keep pumping!`,
-      `Now that is what I call effort! You are getting stronger every rep.`,
-    ]
+    const mid = midWorkoutLines(childName, exerciseName)
     return mid[Math.floor(Math.random() * mid.length)]!
   }
   if (fraction <= 0) {
@@ -27,6 +23,15 @@ export function coachLine(ctx: {
     return `Past halfway! No stopping now — finish strong like a champion!`
   }
   return `Last stretch — let's close it out! You've got this!`
+}
+
+/** Every variant coachLine can pick mid-workout (listed so voice clips can be pre-recorded) */
+export function midWorkoutLines(childName: string, exerciseName: string): string[] {
+  return [
+    `Look at you go on those ${exerciseName}! You are a machine!`,
+    `That form is fantastic, ${childName}. Keep pumping!`,
+    `Now that is what I call effort! You are getting stronger every rep.`,
+  ]
 }
 
 export function cheerForRep(rep: number, target: number, name: string): string {
@@ -49,12 +54,17 @@ export function announceExercise(exercise: Exercise): string {
   return `Time for ${exercise.name}! ${exercise.sets} ${exercise.sets === 1 ? 'set' : 'sets'} of ${exercise.reps} reps. Let's pump it!`
 }
 
-export function announceTransition(nextExerciseName: string): string {
-  const phrases = [
+/** Every variant announceTransition can pick */
+export function transitionLines(nextExerciseName: string): string[] {
+  return [
     `Excellent work! Now we move to ${nextExerciseName}. Get ready!`,
     `You are a machine! Next up: ${nextExerciseName}!`,
     `That was fantastic! ${nextExerciseName} is next. Let's go!`,
   ]
+}
+
+export function announceTransition(nextExerciseName: string): string {
+  const phrases = transitionLines(nextExerciseName)
   return phrases[Math.floor(Math.random() * phrases.length)]!
 }
 
